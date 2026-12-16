@@ -1,3 +1,6 @@
 # Core experiment and analysis scripts use Python 3.10+ standard library only.
 # matplotlib is required only for regenerating paper figures (scripts/make_*.py).
 matplotlib>=3.7
+
+# Interactive research website
+streamlit>=1.40,<2

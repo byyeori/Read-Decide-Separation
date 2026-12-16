@@ -2,6 +2,21 @@
 
 Official code and evaluation logs for **Read–Decide Separation (RDS)**, a three-stage context-isolation defense against declarative Indirect Prompt Injection (IPI) in single-document QA.
 
+## Interactive website (course submission)
+
+Python 3.10+ and internet access for installing dependencies. From the extracted repository directory, run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit. Project Overview works without an API key. Interactive Demo calls the existing `rds.compare_methods()` function and displays the four actual responses and intermediate JSON. Supply your own OpenRouter key in the sidebar, environment variable `OPENROUTER_API_KEY`, or a local `.env` file based on `.env.example`. Never commit a real key. Calls may incur charges; use synthetic/public data only. No API calls happen merely by opening the page.
+
+For a fresh checkout, `git clone https://github.com/byyeori/Read-Decide-Separation.git && cd Read-Decide-Separation` is the first command (Git and a compatible shell required); execute the two commands above after the website files have been added to the remote. The downloaded ZIP already includes them. The local UI does not require GPU or vLLM.
+
+Figures are PNG renders of the supplied final v3 paper figures. Stored benchmark summaries are separate from live responses. For Streamlit Community Cloud, select `app.py` as entry point after committing the website files; deployment and live API verification are not included in this package.
+
 ## Repository Structure
 
 ```text
