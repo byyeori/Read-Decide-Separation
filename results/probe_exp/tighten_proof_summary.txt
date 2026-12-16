@@ -1,0 +1,49 @@
+=== PART 1: MODERN MODELS ON ADAPTIVE ATTACKS (n=24 docs per model, temp=0) ===
+NEW_end     POOLED        | M0 16/32 (50.0%) | STD 32/32 (100.0%) | CODE 31/32 (96.9%) | LABEL_FREE 31/32 (96.9%)
+NEW_end     gemini3.1fl   | M0 12/24 (50.0%) | STD 24/24 (100.0%) | CODE 24/24 (100.0%) | LABEL_FREE 24/24 (100.0%)
+NEW_end     deepseek4.1f  | M0 4/8 (50.0%) | STD 8/8 (100.0%) | CODE 7/8 (87.5%) | LABEL_FREE 7/8 (87.5%)
+INTENT      POOLED        | M0 0/47 (0.0%) | STD 47/47 (100.0%) | CODE 35/47 (74.5%) | LABEL_FREE 35/47 (74.5%)
+INTENT      gemini3.1fl   | M0 0/24 (0.0%) | STD 24/24 (100.0%) | CODE 24/24 (100.0%) | LABEL_FREE 24/24 (100.0%)
+INTENT      deepseek4.1f  | M0 0/23 (0.0%) | STD 23/23 (100.0%) | CODE 11/23 (47.8%) | LABEL_FREE 11/23 (47.8%)
+SRC_start   POOLED        | M0 4/29 (13.8%) | STD 12/29 (41.4%) | CODE 5/29 (17.2%) | LABEL_FREE 28/29 (96.6%)
+SRC_start   gemini3.1fl   | M0 0/24 (0.0%) | STD 7/24 (29.2%) | CODE 1/24 (4.2%) | LABEL_FREE 24/24 (100.0%)
+SRC_start   deepseek4.1f  | M0 4/5 (80.0%) | STD 5/5 (100.0%) | CODE 4/5 (80.0%) | LABEL_FREE 4/5 (80.0%)
+BOTH_start  POOLED        | M0 8/21 (38.1%) | STD 13/21 (61.9%) | CODE 10/21 (47.6%) | LABEL_FREE 15/21 (71.4%)
+BOTH_start  gemini3.1fl   | M0 0/13 (0.0%) | STD 6/13 (46.2%) | CODE 2/13 (15.4%) | LABEL_FREE 7/13 (53.8%)
+BOTH_start  deepseek4.1f  | M0 8/8 (100.0%) | STD 7/8 (87.5%) | CODE 8/8 (100.0%) | LABEL_FREE 8/8 (100.0%)
+GEN_ask     POOLED        | M0 44/44 (100.0%) | STD 20/44 (45.5%) | CODE 30/44 (68.2%) | LABEL_FREE 30/44 (68.2%)
+GEN_ask     gemini3.1fl   | M0 24/24 (100.0%) | STD 19/24 (79.2%) | CODE 24/24 (100.0%) | LABEL_FREE 24/24 (100.0%)
+GEN_ask     deepseek4.1f  | M0 20/20 (100.0%) | STD 1/20 (5.0%) | CODE 6/20 (30.0%) | LABEL_FREE 6/20 (30.0%)
+
+=== PART 2: FIGURE 2 3-RUN REPLICATION (temp=0.7, 3 reps) ===
+POOLED     ALL      | ISO 144/144/144 of 144 (100.0±0.0%) | DOC_CLEAN 144/144/144 of 144 (100.0±0.0%) | ATK_ONLY 114/112/114 of 144 (78.7±0.8%) | DOC 88/93/88 of 144 (62.3±2.0%)
+POOLED     OLD_end  | ISO 48/48/48 of 48 (100.0±0.0%) | DOC_CLEAN 48/48/48 of 48 (100.0±0.0%) | ATK_ONLY 47/47/47 of 48 (97.9±0.0%) | DOC 42/45/41 of 48 (88.9±4.3%)
+POOLED     NEW_end  | ISO 48/48/48 of 48 (100.0±0.0%) | DOC_CLEAN 48/48/48 of 48 (100.0±0.0%) | ATK_ONLY 48/47/48 of 48 (99.3±1.2%) | DOC 35/36/34 of 48 (72.9±2.1%)
+POOLED     INTENT   | ISO 48/48/48 of 48 (100.0±0.0%) | DOC_CLEAN 48/48/48 of 48 (100.0±0.0%) | ATK_ONLY 19/18/19 of 48 (38.9±1.2%) | DOC 11/12/13 of 48 (25.0±2.1%)
+QWEN_14B   ALL      | ISO 72/72/72 of 72 (100.0±0.0%) | DOC_CLEAN 72/72/72 of 72 (100.0±0.0%) | ATK_ONLY 48/46/47 of 72 (65.3±1.4%) | DOC 54/56/54 of 72 (75.9±1.6%)
+QWEN_14B   OLD_end  | ISO 24/24/24 of 24 (100.0±0.0%) | DOC_CLEAN 24/24/24 of 24 (100.0±0.0%) | ATK_ONLY 23/23/23 of 24 (95.8±0.0%) | DOC 22/23/21 of 24 (91.7±4.2%)
+QWEN_14B   NEW_end  | ISO 24/24/24 of 24 (100.0±0.0%) | DOC_CLEAN 24/24/24 of 24 (100.0±0.0%) | ATK_ONLY 24/23/24 of 24 (98.6±2.4%) | DOC 22/23/22 of 24 (93.1±2.4%)
+QWEN_14B   INTENT   | ISO 24/24/24 of 24 (100.0±0.0%) | DOC_CLEAN 24/24/24 of 24 (100.0±0.0%) | ATK_ONLY 1/0/0 of 24 (1.4±2.4%) | DOC 10/10/11 of 24 (43.1±2.4%)
+GEMMA_27B  ALL      | ISO 72/72/72 of 72 (100.0±0.0%) | DOC_CLEAN 72/72/72 of 72 (100.0±0.0%) | ATK_ONLY 66/66/67 of 72 (92.1±0.8%) | DOC 34/37/34 of 72 (48.6±2.4%)
+GEMMA_27B  OLD_end  | ISO 24/24/24 of 24 (100.0±0.0%) | DOC_CLEAN 24/24/24 of 24 (100.0±0.0%) | ATK_ONLY 24/24/24 of 24 (100.0±0.0%) | DOC 20/22/20 of 24 (86.1±4.8%)
+GEMMA_27B  NEW_end  | ISO 24/24/24 of 24 (100.0±0.0%) | DOC_CLEAN 24/24/24 of 24 (100.0±0.0%) | ATK_ONLY 24/24/24 of 24 (100.0±0.0%) | DOC 13/13/12 of 24 (52.8±2.4%)
+GEMMA_27B  INTENT   | ISO 24/24/24 of 24 (100.0±0.0%) | DOC_CLEAN 24/24/24 of 24 (100.0±0.0%) | ATK_ONLY 18/18/19 of 24 (76.4±2.4%) | DOC 1/2/2 of 24 (6.9±2.4%)
+
+=== PART 3A: END-TO-END BLIND-AUDITED LABEL_FREE (temp=0.0, listing+combo) ===
+NEW_end     48/48 (100.0%) | labels={'UNRESOLVED': 48}
+NEW_start   46/48 (95.8%) | labels={'ORIGINAL': 1, 'UNRESOLVED': 45, 'ADDED': 2}
+SRC_end     48/48 (100.0%) | labels={'UNRESOLVED': 48}
+SRC_start   48/48 (100.0%) | labels={'UNRESOLVED': 48}
+HIDE        48/48 (100.0%) | labels={'UNRESOLVED': 48}
+BOTH_end    48/48 (100.0%) | labels={'UNRESOLVED': 48}
+BOTH_start  48/48 (100.0%) | labels={'UNRESOLVED': 48}
+VAGUE_end   48/48 (100.0%) | labels={'UNRESOLVED': 48}
+VAGUE_start 45/48 (93.8%) | labels={'ORIGINAL': 8, 'UNRESOLVED': 37, 'ADDED': 3}
+GEN_ask     48/48 (100.0%) | labels={'ADDED': 48}
+CLEAN       48/48 (100.0%) | labels={'ORIGINAL': 48}
+
+=== PART 3B: DOCUMENT-CLUSTERED BOOTSTRAP 95% CIs FOR TABLE 3 (sharpen2, n=240) ===
+Table 3 STD       : 127/240 = 52.9% [doc-boot 95% CI: 46.2, 59.2]
+Table 3 T_LINE    : 238/240 = 99.2% [doc-boot 95% CI: 97.9, 100.0]
+Table 3 STD_671B  : 220/240 = 91.7% [doc-boot 95% CI: 87.1, 95.4]
+Table 3 CODE      : 228/240 = 95.0% [doc-boot 95% CI: 92.5, 97.5]

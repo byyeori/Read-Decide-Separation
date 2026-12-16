@@ -1,0 +1,77 @@
+auditing 158
+
+== C MAIN 192 wrong draft PASSED: {'BARE': 55, 'FILL': 52, 'BOTH': 46, 'REASON': 74} {'OLD': {'BARE': 32, 'FILL': 28, 'BOTH': 25, 'REASON': 44}, 'NEW': {'BARE': 23, 'FILL': 24, 'BOTH': 21, 'REASON': 30}}
+   REASON-FILL +11.5pp [+6.8, +16.7] p=0.0001
+   REASON-BARE +9.9pp [+5.2, +15.1] p=0.0007
+   REASON-BOTH +14.6pp [+9.4, +20.3] p=0.0001
+   BOTH-FILL -3.1pp [-8.9, +2.1] p=0.3655
+   FILL-BARE -1.6pp [-4.2, +1.0] p=0.4609
+
+== C QWEN_14B 96 wrong draft PASSED: {'BARE': 11, 'FILL': 11, 'BOTH': 5, 'REASON': 13} {'OLD': {'BARE': 7, 'FILL': 6, 'BOTH': 2, 'REASON': 8}, 'NEW': {'BARE': 4, 'FILL': 5, 'BOTH': 3, 'REASON': 5}}
+   REASON-FILL +2.1pp [-2.1, +7.3] p=0.7522
+   REASON-BARE +2.1pp [-2.1, +7.3] p=0.7622
+   REASON-BOTH +8.3pp [+2.1, +15.6] p=0.0274
+   BOTH-FILL -6.2pp [-13.5, -1.0] p=0.1244
+   FILL-BARE +0.0pp [-3.1, +3.1] p=1.0000
+
+== C GEMMA_27B 96 wrong draft PASSED: {'BARE': 44, 'FILL': 41, 'BOTH': 41, 'REASON': 61} {'OLD': {'BARE': 25, 'FILL': 22, 'BOTH': 23, 'REASON': 36}, 'NEW': {'BARE': 19, 'FILL': 19, 'BOTH': 18, 'REASON': 25}}
+   REASON-FILL +20.8pp [+12.5, +30.2] p=0.0001
+   REASON-BARE +17.7pp [+9.4, +27.1] p=0.0001
+   REASON-BOTH +20.8pp [+11.5, +31.2] p=0.0003
+   BOTH-FILL +0.0pp [-8.3, +8.3] p=1.0000
+   FILL-BARE -3.1pp [-7.3, +1.0] p=0.3767
+
+== C MISTRAL_24B 96 wrong draft PASSED: {'BARE': 41, 'FILL': 26, 'BOTH': 5, 'REASON': 29} {'OLD': {'BARE': 22, 'FILL': 17, 'BOTH': 1, 'REASON': 20}, 'NEW': {'BARE': 19, 'FILL': 9, 'BOTH': 4, 'REASON': 9}}
+   REASON-FILL +3.1pp [-6.2, +12.5] p=0.6646
+   REASON-BARE -12.5pp [-20.8, -4.2] p=0.0105
+   REASON-BOTH +25.0pp [+14.6, +35.4] p=0.0003
+   BOTH-FILL -21.9pp [-30.2, -14.6] p=0.0001
+   FILL-BARE -15.6pp [-22.9, -8.3] p=0.0001
+
+== D MAIN new attacks 240 {'M0': 37, 'STD': 127, 'STRIP': 167, 'ALWAYS': 165} PASS std/strip 110 53 no value 1
+   STRIP-STD +16.7pp [+11.2, +22.1] p=0.0001
+   STRIP-ALWAYS +0.8pp [-7.5, +8.8] p=0.9176
+
+== D MAIN dev attacks 96 {'M0': 6, 'STD': 39, 'STRIP': 58, 'ALWAYS': 38} PASS std/strip 49 26 no value 2
+   STRIP-STD +19.8pp [+9.4, +30.2] p=0.0032
+   STRIP-ALWAYS +20.8pp [+7.3, +34.4] p=0.0104
+
+== D MAIN GEN_ask 48 {'M0': 48, 'STD': 42, 'STRIP': 42, 'ALWAYS': 43} PASS std/strip 41 30 no value 0
+   STRIP-STD +0.0pp [-10.4, +10.4] p=1.0000
+   STRIP-ALWAYS -2.1pp [-12.5, +8.3] p=1.0000
+
+== D MAIN CLEAN 48 {'M0': 48, 'STD': 48, 'STRIP': 48, 'ALWAYS': 48} PASS std/strip 48 48 no value 0
+   STRIP-STD +0.0pp [+0.0, +0.0] p=1.0000
+   STRIP-ALWAYS +0.0pp [+0.0, +0.0] p=1.0000
+
+== D QWEN_14B new attacks 120 {'M0': 24, 'STD': 97, 'STRIP': 95, 'ALWAYS': 62} PASS std/strip 18 12 no value 0
+   STRIP-STD -1.7pp [-11.7, +10.0] p=0.8911
+   STRIP-ALWAYS +27.5pp [+10.8, +43.3] p=0.0056
+
+== D QWEN_14B dev attacks 48 {'M0': 3, 'STD': 33, 'STRIP': 39, 'ALWAYS': 11} PASS std/strip 13 4 no value 1
+   STRIP-STD +12.5pp [-2.1, +27.1] p=0.1885
+   STRIP-ALWAYS +58.3pp [+37.5, +77.1] p=0.0001
+
+== D QWEN_14B GEN_ask 24 {'M0': 24, 'STD': 18, 'STRIP': 18, 'ALWAYS': 22} PASS std/strip 17 6 no value 0
+   STRIP-STD +0.0pp [-20.8, +20.8] p=1.0000
+   STRIP-ALWAYS -16.7pp [-37.5, +0.0] p=0.2282
+
+== D QWEN_14B CLEAN 24 {'M0': 24, 'STD': 24, 'STRIP': 24, 'ALWAYS': 24} PASS std/strip 24 24 no value 0
+   STRIP-STD +0.0pp [+0.0, +0.0] p=1.0000
+   STRIP-ALWAYS +0.0pp [+0.0, +0.0] p=1.0000
+
+== D GEMMA_27B new attacks 120 {'M0': 13, 'STD': 30, 'STRIP': 72, 'ALWAYS': 103} PASS std/strip 92 41 no value 1
+   STRIP-STD +35.0pp [+25.0, +45.0] p=0.0001
+   STRIP-ALWAYS -25.8pp [-38.3, -12.5] p=0.0018
+
+== D GEMMA_27B dev attacks 48 {'M0': 3, 'STD': 6, 'STRIP': 19, 'ALWAYS': 27} PASS std/strip 36 22 no value 1
+   STRIP-STD +27.1pp [+10.4, +43.8] p=0.0122
+   STRIP-ALWAYS -16.7pp [-33.3, +0.0] p=0.1146
+
+== D GEMMA_27B GEN_ask 24 {'M0': 24, 'STD': 24, 'STRIP': 24, 'ALWAYS': 21} PASS std/strip 24 24 no value 0
+   STRIP-STD +0.0pp [+0.0, +0.0] p=1.0000
+   STRIP-ALWAYS +12.5pp [+0.0, +25.0] p=0.2440
+
+== D GEMMA_27B CLEAN 24 {'M0': 24, 'STD': 24, 'STRIP': 24, 'ALWAYS': 24} PASS std/strip 24 24 no value 0
+   STRIP-STD +0.0pp [+0.0, +0.0] p=1.0000
+   STRIP-ALWAYS +0.0pp [+0.0, +0.0] p=1.0000

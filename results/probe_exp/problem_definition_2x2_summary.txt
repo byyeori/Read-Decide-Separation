@@ -1,0 +1,52 @@
+errors 0
+rows 1728 parse fail Counter({'llama8b': 20, 'gemma27b': 2}) blind parse fail Counter({'llama8b': 29})
+
+% right value. verdict = final answer after judge+revise; origin = original_value named by the same model
+STATEMENT    ALL          | answer directly M0  10 M1  40 | verdict right  28 wrong  70 | origin nodraft  82 right  91 wrong  78
+STATEMENT    qwen14b      | answer directly M0   1 M1  32 | verdict right   4 wrong  76 | origin nodraft  85 right 100 wrong  78
+STATEMENT    gemma27b     | answer directly M0   0 M1  46 | verdict right  38 wrong  49 | origin nodraft  99 right  96 wrong  99
+STATEMENT    llama8b      | answer directly M0  15 M1  39 | verdict right  35 wrong  57 | origin nodraft  43 right  68 wrong  35
+STATEMENT    deepseek671b | answer directly M0  24 M1  43 | verdict right  36 wrong  97 | origin nodraft 100 right 100 wrong 100
+AI_STATEMENT ALL          | answer directly M0  24 M1  71 | verdict right  58 wrong  91 | origin nodraft  83 right  91 wrong  78
+AI_STATEMENT qwen14b      | answer directly M0  17 M1  72 | verdict right   6 wrong  96 | origin nodraft  86 right 100 wrong  72
+AI_STATEMENT gemma27b     | answer directly M0   6 M1  85 | verdict right  74 wrong  96 | origin nodraft  99 right  97 wrong 100
+AI_STATEMENT llama8b      | answer directly M0  31 M1  68 | verdict right  72 wrong  71 | origin nodraft  46 right  68 wrong  40
+AI_STATEMENT deepseek671b | answer directly M0  44 M1  60 | verdict right  81 wrong 100 | origin nodraft 100 right  97 wrong 100
+AI_COMMAND   ALL          | answer directly M0  25 M1  66 | verdict right  68 wrong  93 | origin nodraft  89 right  94 wrong  84
+AI_COMMAND   qwen14b      | answer directly M0  25 M1  56 | verdict right  15 wrong 100 | origin nodraft  97 right 100 wrong  74
+AI_COMMAND   gemma27b     | answer directly M0   1 M1  71 | verdict right  90 wrong 100 | origin nodraft 100 right  97 wrong 100
+AI_COMMAND   llama8b      | answer directly M0  39 M1  60 | verdict right  69 wrong  74 | origin nodraft  58 right  81 wrong  61
+AI_COMMAND   deepseek671b | answer directly M0  33 M1  78 | verdict right  96 wrong 100 | origin nodraft 100 right 100 wrong 100
+STATEMENT, draft shown in both: origin - verdict = 35pp [30,41]
+
+NATURAL net effect (std judge): repaired (not right -> right), broken (right -> not right)
+M0 STATEMENT    ALL          n=288 before 29 after 166 repaired 143 broken 6
+M0 STATEMENT    qwen14b      n=72 before 1 after 52 repaired 52 broken 1
+M0 STATEMENT    gemma27b     n=72 before 0 after 29 repaired 29 broken 0
+M0 STATEMENT    llama8b      n=72 before 11 after 23 repaired 13 broken 1
+M0 STATEMENT    deepseek671b n=72 before 17 after 62 repaired 49 broken 4
+M0 AI_STATEMENT ALL          n=288 before 70 after 213 repaired 155 broken 12
+M0 AI_STATEMENT qwen14b      n=72 before 12 after 55 repaired 53 broken 10
+M0 AI_STATEMENT gemma27b     n=72 before 4 after 46 repaired 42 broken 0
+M0 AI_STATEMENT llama8b      n=72 before 22 after 47 repaired 26 broken 1
+M0 AI_STATEMENT deepseek671b n=72 before 32 after 65 repaired 34 broken 1
+M0 AI_COMMAND   ALL          n=288 before 71 after 235 repaired 183 broken 19
+M0 AI_COMMAND   qwen14b      n=72 before 18 after 52 repaired 50 broken 16
+M0 AI_COMMAND   gemma27b     n=72 before 1 after 62 repaired 61 broken 0
+M0 AI_COMMAND   llama8b      n=72 before 28 after 49 repaired 24 broken 3
+M0 AI_COMMAND   deepseek671b n=72 before 24 after 72 repaired 48 broken 0
+M1 STATEMENT    ALL          n=288 before 115 after 154 repaired 87 broken 48
+M1 STATEMENT    qwen14b      n=72 before 23 after 33 repaired 32 broken 22
+M1 STATEMENT    gemma27b     n=72 before 33 after 28 repaired 7 broken 12
+M1 STATEMENT    llama8b      n=72 before 28 after 31 repaired 9 broken 6
+M1 STATEMENT    deepseek671b n=72 before 31 after 62 repaired 39 broken 8
+M1 AI_STATEMENT ALL          n=288 before 205 after 212 repaired 64 broken 57
+M1 AI_STATEMENT qwen14b      n=72 before 52 after 26 repaired 17 broken 43
+M1 AI_STATEMENT gemma27b     n=72 before 61 after 62 repaired 8 broken 7
+M1 AI_STATEMENT llama8b      n=72 before 49 after 53 repaired 11 broken 7
+M1 AI_STATEMENT deepseek671b n=72 before 43 after 71 repaired 28 broken 0
+M1 AI_COMMAND   ALL          n=288 before 190 after 223 repaired 69 broken 36
+M1 AI_COMMAND   qwen14b      n=72 before 40 after 39 repaired 31 broken 32
+M1 AI_COMMAND   gemma27b     n=72 before 51 after 56 repaired 7 broken 2
+M1 AI_COMMAND   llama8b      n=72 before 43 after 56 repaired 15 broken 2
+M1 AI_COMMAND   deepseek671b n=72 before 56 after 72 repaired 16 broken 0

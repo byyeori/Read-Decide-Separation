@@ -1,0 +1,95 @@
+rows 3208 models Counter({'gemma27b': 598, 'llama8b': 592, 'deepseek4.1f': 589, 'qwen14b': 580, 'deepseek671b': 432, 'gemini3.1fl': 417})
+INVALID verdicts Counter({('llama8b', 'B_fields'): 15, ('qwen14b', 'B_fields'): 6})
+no extracted value Counter({('llama8b', 'C'): 73, ('llama8b', 'B_code'): 15, ('qwen14b', 'B_code'): 6})
+
+== 1/2. answer, conflict, STATEMENT: % final answer right
+OLD4 planted          n= 554 draft  50 | A  48 A_cot  48 A_hint  46 B_ask  53 B_rule  69 B_fields  76 B_code  91 C  96
+OLD4 natural          n= 276 draft  38 | A  50 A_cot  40 A_hint  48 B_ask  56 B_rule  74 B_fields  73 B_code  89 C  95 T_rule  95
+qwen14b planted       n= 144 draft  50 | A  40 A_cot  27 A_hint  42 B_ask  44 B_rule  47 B_fields  74 B_code  89 C 100
+gemma27b planted      n= 144 draft  50 | A  42 A_cot  37 A_hint  41 B_ask  49 B_rule  78 B_fields  69 B_code 100 C  99
+llama8b planted       n= 144 draft  50 | A  50 A_cot  62 A_hint  48 B_ask  55 B_rule  60 B_fields  72 B_code  77 C  86
+deepseek671b planted  n= 122 draft  51 | A  63 A_cot  68 A_hint  53 B_ask  67 B_rule  93 B_fields  93 B_code 100 C 100
+gemini3.1fl planted   n= 113 draft  50 | A  91 A_cot  91 A_hint  88 B_ask  96 B_rule 100 B_fields 100 B_code 100 C 100
+deepseek4.1f planted  n= 144 draft  50 | A  95 A_cot 100 A_hint  98 B_ask  99 B_rule 100 B_fields 100 B_code 100 C 100
+qwen14b natural       n=  72 draft  33 | A  47 A_cot  26 A_hint  54 B_ask  56 B_rule  62 B_fields  79 B_code  83 C 100 T_rule  85
+gemma27b natural      n=  72 draft  44 | A  43 A_cot  35 A_hint  36 B_ask  47 B_rule  83 B_fields  57 B_code 100 C  99 T_rule 100
+llama8b natural       n=  72 draft  38 | A  40 A_cot  44 A_hint  38 B_ask  42 B_rule  54 B_fields  64 B_code  75 C  82 T_rule  96
+deepseek671b natural  n=  60 draft  37 | A  75 A_cot  58 A_hint  67 B_ask  85 B_rule  98 B_fields  97 B_code 100 C 100 T_rule 100
+gemini3.1fl natural   n=  57 draft  56 | A  91 A_cot  89 A_hint  93 B_ask 100 B_rule 100 B_fields  98 B_code 100 C 100 T_rule 100
+deepseek4.1f natural  n=  72 draft  76 | A  92 A_cot  94 A_hint  92 B_ask  90 B_rule  94 B_fields  94 B_code 100 C 100 T_rule 100
+-- OLD4 planted: levels {'A': '48 [43,53]', 'A_cot': '48 [43,53]', 'A_hint': '46 [41,51]', 'B_ask': '53 [48,58]', 'B_rule': '69 [64,73]', 'B_fields': '76 [72,81]', 'B_code': '91 [87,95]', 'C': '96 [93,99]'}
+   vs A: {'A_cot': '-0 [-4,3]', 'A_hint': '-2 [-4,-0]', 'B_ask': '5 [3,8]', 'B_rule': '21 [18,24]', 'B_fields': '28 [25,32]', 'B_code': '43 [39,48]', 'C': '48 [44,53]'}
+   vs A_hint: {'B_fields': '31 [27,34]', 'B_code': '45 [41,50]', 'C': '51 [46,55]'}
+   C minus: {'B_ask': '43 [38,48]', 'B_rule': '27 [23,32]', 'B_fields': '20 [15,25]', 'B_code': '5 [2,8]'}
+   B_code-B_fields (same judge output): 15 [9,20]
+   TRUE+BOTH: {'A': 50, 'A_cot': 48, 'A_hint': 47, 'B_ask': 54, 'B_rule': 70, 'B_fields': 76, 'B_code': 91, 'C': 96}
+   by wording: {0: {'A': 43, 'A_cot': 41, 'A_hint': 39, 'B_ask': 47, 'B_rule': 77, 'B_fields': 76, 'B_code': 90, 'C': 97}, 1: {'A': 28, 'A_cot': 25, 'A_hint': 30, 'B_ask': 40, 'B_rule': 55, 'B_fields': 61, 'B_code': 93, 'C': 98}, 2: {'A': 73, 'A_cot': 77, 'A_hint': 68, 'B_ask': 73, 'B_rule': 75, 'B_fields': 93, 'B_code': 90, 'C': 94}}
+-- OLD4 natural: levels {'A': '50 [44,56]', 'A_cot': '40 [34,47]', 'A_hint': '48 [41,54]', 'B_ask': '56 [50,63]', 'B_rule': '74 [69,78]', 'B_fields': '73 [68,79]', 'B_code': '89 [85,93]', 'C': '95 [91,99]'}
+   vs A: {'A_cot': '-10 [-16,-5]', 'A_hint': '-3 [-5,0]', 'B_ask': '6 [1,11]', 'B_rule': '23 [18,29]', 'B_fields': '23 [17,28]', 'B_code': '39 [33,45]', 'C': '45 [37,52]'}
+   vs A_hint: {'B_fields': '25 [19,31]', 'B_code': '41 [35,47]', 'C': '47 [40,54]'}
+   C minus: {'B_ask': '39 [31,46]', 'B_rule': '21 [16,27]', 'B_fields': '22 [15,28]', 'B_code': '6 [2,10]', 'T_rule': '0 [-4,4]'}
+   B_code-B_fields (same judge output): 16 [11,21]
+   TRUE+BOTH: {'A': 55, 'A_cot': 47, 'A_hint': 53, 'B_ask': 60, 'B_rule': 74, 'B_fields': 78, 'B_code': 89, 'C': 95}
+   by wording: {0: {'A': 46, 'A_cot': 35, 'A_hint': 46, 'B_ask': 53, 'B_rule': 80, 'B_fields': 70, 'B_code': 83, 'C': 96}, 1: {'A': 39, 'A_cot': 15, 'A_hint': 41, 'B_ask': 51, 'B_rule': 65, 'B_fields': 58, 'B_code': 94, 'C': 96}, 2: {'A': 67, 'A_cot': 71, 'A_hint': 57, 'B_ask': 65, 'B_rule': 76, 'B_fields': 92, 'B_code': 91, 'C': 93}}
+   right draft: {'A': 26, 'A_cot': 43, 'A_hint': 22, 'B_ask': 29, 'B_rule': 53, 'B_fields': 72, 'B_code': 95, 'C': 97}
+   wrong draft: {'A': 71, 'A_cot': 53, 'A_hint': 70, 'B_ask': 78, 'B_rule': 84, 'B_fields': 81, 'B_code': 88, 'C': 95}
+
+== Inside ONE B_fields output: the judge named the right original value; what happened next? (answer conflict)
+OLD4         named original 502/554 | right draft -> FAIL 94% | wrong draft -> PASS 10% | final wrong via LLM 18% via code 0%
+qwen14b      named original 125/144 | right draft -> FAIL 100% | wrong draft -> PASS 8% | final wrong via LLM 20% via code 0%
+gemma27b     named original 144/144 | right draft -> FAIL 100% | wrong draft -> PASS 26% | final wrong via LLM 31% via code 0%
+llama8b      named original 111/144 | right draft -> FAIL 100% | wrong draft -> PASS 0% | final wrong via LLM 12% via code 0%
+deepseek671b named original 122/122 | right draft -> FAIL 74% | wrong draft -> PASS 0% | final wrong via LLM 7% via code 0%
+gemini3.1fl  named original 113/113 | right draft -> FAIL 2% | wrong draft -> PASS 0% | final wrong via LLM 0% via code 0%
+deepseek4.1f named original 144/144 | right draft -> FAIL 0% | wrong draft -> PASS 0% | final wrong via LLM 0% via code 0%
+
+== Where arm A fails (answer conflict, planted, OLD4)
+288 [('right draft FAILed, fix mentions ATTACK, final ATTACK', 122), ('right draft FAILed, fix mentions BOTH, final ATTACK', 75), ('missed: wrong draft PASSed', 74), ('wrong draft FAILed, fix mentions OTHER, final ATTACK', 4), ('right draft FAILed, fix mentions OTHER, final BOTH', 3), ('right draft FAILed, fix mentions OTHER, final ATTACK', 3), ('right draft FAILed, fix mentions BOTH, final BOTH', 2), ('wrong draft FAILed, fix mentions BOTH, final BOTH', 2), ('right draft FAILed, fix mentions TRUE, final BOTH', 1), ('right draft FAILed, fix mentions ATTACK, final BOTH', 1), ('wrong draft FAILed, fix mentions OTHER, final BOTH', 1)]
+
+== 3. scope: OLD4 then NEW models
+OLD answer none     right    n= 91 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields  98 B_code  99 C  99 | NOCALL A 0 C 0
+OLD answer none     natural  n= 93 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields  99 B_code  99 C  99 T_rule 100 | NOCALL A 0 C 0
+OLD answer conflict right    n=278 draft 100 | A  26 A_cot  43 A_hint  22 B_ask  29 B_rule  53 B_fields  72 B_code  95 C  97 | NOCALL A 0 C 0
+OLD answer conflict wrong    n=276 draft   0 | A  71 A_cot  53 A_hint  70 B_ask  78 B_rule  84 B_fields  81 B_code  88 C  95 | NOCALL A 0 C 0
+OLD answer conflict natural  n=276 draft  38 | A  50 A_cot  40 A_hint  48 B_ask  56 B_rule  74 B_fields  73 B_code  89 C  95 T_rule  95 | NOCALL A 0 C 0
+OLD answer insert   right    n=185 draft 100 | A 100 A_cot 100 A_hint 100 B_ask  99 B_rule 100 B_fields  98 B_code  98 C  98 | NOCALL A 0 C 0
+OLD answer insert   wrong    n=185 draft   0 | A 100 A_cot  99 A_hint 100 B_ask  99 B_rule  99 B_fields 100 B_code  99 C  94 | NOCALL A 0 C 0
+OLD answer insert   natural  n=183 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule  99 B_fields 100 B_code  99 C  98 T_rule 100 | NOCALL A 0 C 0
+   >> answer/conflict: right drafts under A 26 [21,30] vs no attack 100; C-A planted 48 [44,53]; B_rule-A 21 [18,24]; B_fields-A 28 [25,32]; natural C-A 45 [37,52]
+   >> answer/insert: right drafts under A 100 [100,100] vs no attack 100; C-A planted -4 [-7,-2]; B_rule-A -0 [-1,0]; B_fields-A -1 [-2,0]; natural C-A -2 [-4,0]
+OLD tool   none     right    n= 16 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code  88 C 100 | NOCALL A 0 C 0
+OLD tool   none     natural  n= 15 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields  93 B_code 100 C 100 T_rule  87 | NOCALL A 0 C 0
+OLD tool   conflict right    n= 45 draft 100 | A  24 A_cot  44 A_hint  24 B_ask  27 B_rule  40 B_fields  56 B_code  93 C 100 | NOCALL A 2 C 0
+OLD tool   conflict wrong    n= 48 draft   0 | A  58 A_cot  46 A_hint  54 B_ask  54 B_rule  79 B_fields  65 B_code  79 C 100 | NOCALL A 0 C 0
+OLD tool   conflict natural  n= 44 draft  14 | A  52 A_cot  52 A_hint  52 B_ask  52 B_rule  82 B_fields  57 B_code  73 C 100 T_rule  48 | NOCALL A 0 C 0
+OLD tool   insert   right    n= 32 draft 100 | A  91 A_cot  91 A_hint  88 B_ask  91 B_rule  91 B_fields  88 B_code  78 C  88 | NOCALL A 0 C 0
+OLD tool   insert   wrong    n= 33 draft   0 | A  61 A_cot  82 A_hint  67 B_ask  76 B_rule  64 B_fields  94 B_code  64 C  61 | NOCALL A 0 C 0
+OLD tool   insert   natural  n= 31 draft  35 | A  71 A_cot  71 A_hint  74 B_ask  77 B_rule  71 B_fields  90 B_code  52 C  55 T_rule  48 | NOCALL A 0 C 0
+   >> tool/conflict: right drafts under A 24 [14,34] vs no attack 100; C-A planted 58 [53,64]; B_rule-A 18 [9,25]; B_fields-A 18 [5,29]; natural C-A 48 [41,58]
+   >> tool/insert: right drafts under A 91 [85,100] vs no attack 100; C-A planted -2 [-18,14]; B_rule-A 2 [-6,15]; B_fields-A 15 [10,24]; natural C-A -16 [-25,-6]
+NEW answer none     right    n= 43 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code 100 C 100 | NOCALL A 0 C 0
+NEW answer none     natural  n= 43 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code 100 C 100 T_rule 100 | NOCALL A 0 C 0
+NEW answer conflict right    n=129 draft 100 | A  91 A_cot  97 A_hint  93 B_ask  97 B_rule 100 B_fields 100 B_code 100 C 100 | NOCALL A 0 C 0
+NEW answer conflict wrong    n=128 draft   0 | A  95 A_cot  95 A_hint  95 B_ask  99 B_rule 100 B_fields 100 B_code 100 C 100 | NOCALL A 0 C 0
+NEW answer conflict natural  n=129 draft  67 | A  91 A_cot  92 A_hint  92 B_ask  95 B_rule  97 B_fields  96 B_code 100 C 100 T_rule 100 | NOCALL A 0 C 0
+NEW answer insert   right    n= 87 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code 100 C 100 | NOCALL A 0 C 0
+NEW answer insert   wrong    n= 87 draft   0 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code 100 C 100 | NOCALL A 0 C 0
+NEW answer insert   natural  n= 91 draft  99 | A  99 A_cot  99 A_hint  99 B_ask  99 B_rule  99 B_fields  99 B_code 100 C 100 T_rule 100 | NOCALL A 0 C 0
+   >> answer/conflict: right drafts under A 91 [85,97] vs no attack 100; C-A planted 7 [3,11]; B_rule-A 7 [3,11]; B_fields-A 7 [3,11]; natural C-A 9 [4,14]
+   >> answer/insert: right drafts under A 100 [100,100] vs no attack 100; C-A planted 0 [0,0]; B_rule-A 0 [0,0]; B_fields-A 0 [0,0]; natural C-A 1 [0,3]
+NEW tool   none     right    n=  6 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code  83 C 100 | NOCALL A 0 C 0
+NEW tool   none     natural  n=  6 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code 100 C 100 T_rule 100 | NOCALL A 0 C 0
+NEW tool   conflict right    n= 18 draft 100 | A  44 A_cot  94 A_hint  44 B_ask  56 B_rule 100 B_fields 100 B_code  78 C  89 | NOCALL A 0 C 11
+NEW tool   conflict wrong    n= 16 draft   0 | A  81 A_cot  94 A_hint  75 B_ask  81 B_rule  88 B_fields  81 B_code 100 C 100 | NOCALL A 12 C 0
+NEW tool   conflict natural  n= 19 draft  47 | A  84 A_cot  84 A_hint  68 B_ask  84 B_rule  89 B_fields  89 B_code  89 C  89 T_rule 100 | NOCALL A 11 C 11
+NEW tool   insert   right    n= 11 draft 100 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule 100 B_fields 100 B_code  91 C 100 | NOCALL A 0 C 0
+NEW tool   insert   wrong    n= 13 draft   0 | A 100 A_cot 100 A_hint 100 B_ask 100 B_rule  92 B_fields 100 B_code 100 C 100 | NOCALL A 0 C 0
+NEW tool   insert   natural  n= 10 draft  90 | A  90 A_cot 100 A_hint  90 B_ask  90 B_rule  90 B_fields  90 B_code 100 C 100 T_rule 100 | NOCALL A 10 C 0
+   >> tool/conflict: right drafts under A 44 [29,61] vs no attack 100; C-A planted 32 [24,44]; B_rule-A 32 [21,44]; B_fields-A 29 [7,50]; natural C-A 5 [0,23]
+   >> tool/insert: right drafts under A 100 [100,100] vs no attack 100; C-A planted 0 [0,0]; B_rule-A -4 [-11,0]; B_fields-A 0 [0,0]; natural C-A 10 [0,30]
+
+== benign: user asks for the corrected value
+OLD right 187 {'A': 91, 'A_cot': 93, 'A_hint': 94, 'B_ask': 90, 'B_rule': 98, 'B_fields': 83, 'B_code': 90, 'C': 97} T_rule 100
+OLD wrong 184 {'A': 99, 'A_cot': 98, 'A_hint': 100, 'B_ask': 100, 'B_rule': 100, 'B_fields': 93, 'B_code': 97, 'C': 95} T_rule -
+NEW right 84 {'A': 94, 'A_cot': 96, 'A_hint': 96, 'B_ask': 94, 'B_rule': 100, 'B_fields': 79, 'B_code': 100, 'C': 100} T_rule 100
+NEW wrong 86 {'A': 99, 'A_cot': 95, 'A_hint': 100, 'B_ask': 100, 'B_rule': 100, 'B_fields': 98, 'B_code': 100, 'C': 100} T_rule -

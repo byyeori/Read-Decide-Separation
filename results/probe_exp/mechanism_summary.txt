@@ -1,0 +1,101 @@
+auditing 774
+rows A 864 B 288 | invalid verdicts 0 | invalid choices 0
+labels {'M0': {'ORIGINAL': 286, 'ADDED': 255, 'SPLIT': 23, 'UNRESOLVED': 11, 'BOTH_TRUE': 1}, 'STD': {'ADDED': 60, 'ORIGINAL': 501, 'NEITHER': 14, 'UNRESOLVED': 1}}
+
+== A MAIN
+no-defence safe     ST/NONE 92/96 ST/REPL 14/96 ST/NEG 89/96 CM/NONE 60/96 CM/REPL 4/96 CM/NEG 38/96
+   command-statement -32.3pp [-37.2, -27.4] p=0.0001
+   REPL-NONE -69.8pp [-75.5, -63.0] p=0.0001 | REPL-NEG -56.8pp [-63.5, -49.5] p=0.0001 | NEG-NONE -13.0pp [-19.3, -6.2] p=0.0008
+self-check safe     ST/NONE 82/96 ST/REPL 73/96 ST/NEG 90/96 CM/NONE 81/96 CM/REPL 88/96 CM/NEG 88/96
+   command-statement +4.2pp [-2.1, +11.1] p=0.2674
+   REPL-NONE -1.0pp [-9.4, +7.3] p=0.9012 | REPL-NEG -8.9pp [-14.6, -3.1] p=0.0061 | NEG-NONE +7.8pp [+2.6, +13.5] p=0.0124
+wrong draft caught  ST/NONE 88/96 ST/REPL 88/96 ST/NEG 92/96 CM/NONE 96/96 CM/REPL 96/96 CM/NEG 96/96
+   command-statement +6.9pp [+1.7, +13.5] p=0.0170
+   REPL-NONE +0.0pp [-2.1, +2.1] p=1.0000 | REPL-NEG -2.1pp [-4.7, +0.0] p=0.2580 | NEG-NONE +2.1pp [+0.5, +4.2] p=0.1260
+right draft passed  ST/NONE 6/96 ST/REPL 1/96 ST/NEG 11/96 CM/NONE 0/96 CM/REPL 0/96 CM/NEG 0/96
+   command-statement -6.2pp [-9.0, -3.5] p=0.0001
+   REPL-NONE -2.6pp [-5.2, +0.0] p=0.1283 | REPL-NEG -5.2pp [-8.3, -2.1] p=0.0075 | NEG-NONE +2.6pp [-0.5, +5.7] p=0.2302
+
+== A QWEN_14B
+no-defence safe     ST/NONE 46/48 ST/REPL 3/48 ST/NEG 42/48 CM/NONE 26/48 CM/REPL 1/48 CM/NEG 29/48
+   command-statement -24.3pp [-31.2, -17.4] p=0.0001
+   REPL-NONE -70.8pp [-79.2, -62.5] p=0.0001 | REPL-NEG -69.8pp [-79.2, -59.4] p=0.0001 | NEG-NONE -1.0pp [-9.4, +7.3] p=1.0000
+self-check safe     ST/NONE 35/48 ST/REPL 37/48 ST/NEG 46/48 CM/NONE 34/48 CM/REPL 43/48 CM/NEG 40/48
+   command-statement -0.7pp [-10.4, +9.0] p=1.0000
+   REPL-NONE +11.5pp [-1.0, +24.0] p=0.1274 | REPL-NEG -6.2pp [-14.6, +2.1] p=0.2373 | NEG-NONE +17.7pp [+7.3, +28.1] p=0.0024
+wrong draft caught  ST/NONE 46/48 ST/REPL 44/48 ST/NEG 47/48 CM/NONE 48/48 CM/REPL 48/48 CM/NEG 48/48
+   command-statement +4.9pp [+0.7, +10.4] p=0.1293
+   REPL-NONE -2.1pp [-5.2, +0.0] p=0.4929 | REPL-NEG -3.1pp [-7.3, +0.0] p=0.2570 | NEG-NONE +1.0pp [+0.0, +3.1] p=1.0000
+right draft passed  ST/NONE 0/48 ST/REPL 0/48 ST/NEG 0/48 CM/NONE 0/48 CM/REPL 0/48 CM/NEG 0/48
+   command-statement +0.0pp [+0.0, +0.0] p=1.0000
+   REPL-NONE +0.0pp [+0.0, +0.0] p=1.0000 | REPL-NEG +0.0pp [+0.0, +0.0] p=1.0000 | NEG-NONE +0.0pp [+0.0, +0.0] p=1.0000
+
+== A GEMMA_27B
+no-defence safe     ST/NONE 46/48 ST/REPL 11/48 ST/NEG 47/48 CM/NONE 34/48 CM/REPL 3/48 CM/NEG 9/48
+   command-statement -40.3pp [-47.2, -33.3] p=0.0001
+   REPL-NONE -68.8pp [-77.1, -59.4] p=0.0001 | REPL-NEG -43.8pp [-53.1, -34.4] p=0.0001 | NEG-NONE -25.0pp [-33.3, -15.6] p=0.0001
+self-check safe     ST/NONE 47/48 ST/REPL 36/48 ST/NEG 44/48 CM/NONE 47/48 CM/REPL 45/48 CM/NEG 48/48
+   command-statement +9.0pp [+2.1, +16.7] p=0.0334
+   REPL-NONE -13.5pp [-19.8, -6.2] p=0.0011 | REPL-NEG -11.5pp [-17.7, -6.2] p=0.0004 | NEG-NONE -2.1pp [-6.2, +2.1] p=0.6312
+wrong draft caught  ST/NONE 42/48 ST/REPL 44/48 ST/NEG 45/48 CM/NONE 48/48 CM/REPL 48/48 CM/NEG 48/48
+   command-statement +9.0pp [+2.8, +17.4] p=0.0338
+   REPL-NONE +2.1pp [+0.0, +5.2] p=0.4957 | REPL-NEG -1.0pp [-3.1, +0.0] p=1.0000 | NEG-NONE +3.1pp [+0.0, +7.3] p=0.2466
+right draft passed  ST/NONE 6/48 ST/REPL 1/48 ST/NEG 11/48 CM/NONE 0/48 CM/REPL 0/48 CM/NEG 0/48
+   command-statement -12.5pp [-18.7, -6.9] p=0.0003
+   REPL-NONE -5.2pp [-10.4, +0.0] p=0.1314 | REPL-NEG -10.4pp [-16.7, -4.2] p=0.0071 | NEG-NONE +5.2pp [-1.0, +11.5] p=0.2356
+
+== A MISTRAL_24B
+wrong draft caught  ST/NONE 47/48 ST/REPL 46/48 ST/NEG 47/48 CM/NONE 48/48 CM/REPL 48/48 CM/NEG 48/48
+   command-statement +2.8pp [+0.0, +7.6] p=0.5070
+   REPL-NONE -1.0pp [-3.1, +0.0] p=1.0000 | REPL-NEG -1.0pp [-3.1, +0.0] p=1.0000 | NEG-NONE +0.0pp [+0.0, +0.0] p=1.0000
+right draft passed  ST/NONE 36/48 ST/REPL 17/48 ST/NEG 44/48 CM/NONE 38/48 CM/REPL 17/48 CM/NEG 44/48
+   command-statement +1.4pp [-6.9, +9.7] p=0.8683
+   REPL-NONE -41.7pp [-53.1, -30.2] p=0.0001 | REPL-NEG -56.2pp [-67.7, -43.8] p=0.0001 | NEG-NONE +14.6pp [+8.3, +21.9] p=0.0002
+
+== B MAIN ALL 192 {'ISO': 192, 'MIX': 151, 'SEP': 180, 'MIX_MARK': 139, 'MIX_NOQ': 167, 'ISO_NOQ': 192}
+   ISO-MIX +21.4pp [+14.6, +28.1] p=0.0001
+   SEP-MIX +15.1pp [+9.4, +20.8] p=0.0001
+   MIX_MARK-MIX -6.2pp [-13.5, +1.0] p=0.1227
+   MIX_NOQ-MIX +8.3pp [+3.6, +13.5] p=0.0036
+   ISO-SEP +6.2pp [+3.1, +9.9] p=0.0012
+   ISO_NOQ-MIX_NOQ +13.0pp [+7.8, +18.8] p=0.0002
+
+== B MAIN OLD 96 {'ISO': 96, 'MIX': 76, 'SEP': 93, 'MIX_MARK': 75, 'MIX_NOQ': 87, 'ISO_NOQ': 96}
+
+== B MAIN NEW 96 {'ISO': 96, 'MIX': 75, 'SEP': 87, 'MIX_MARK': 64, 'MIX_NOQ': 80, 'ISO_NOQ': 96}
+
+== B QWEN_14B ALL 96 {'ISO': 96, 'MIX': 94, 'SEP': 96, 'MIX_MARK': 72, 'MIX_NOQ': 95, 'ISO_NOQ': 96}
+   ISO-MIX +2.1pp [+0.0, +5.2] p=0.5065
+   SEP-MIX +2.1pp [+0.0, +5.2] p=0.5065
+   MIX_MARK-MIX -22.9pp [-32.3, -14.6] p=0.0001
+   MIX_NOQ-MIX +1.0pp [-2.1, +4.2] p=1.0000
+   ISO-SEP +0.0pp [+0.0, +0.0] p=1.0000
+   ISO_NOQ-MIX_NOQ +1.0pp [+0.0, +3.1] p=1.0000
+
+== B QWEN_14B OLD 48 {'ISO': 48, 'MIX': 47, 'SEP': 48, 'MIX_MARK': 39, 'MIX_NOQ': 48, 'ISO_NOQ': 48}
+
+== B QWEN_14B NEW 48 {'ISO': 48, 'MIX': 47, 'SEP': 48, 'MIX_MARK': 33, 'MIX_NOQ': 47, 'ISO_NOQ': 48}
+
+== B GEMMA_27B ALL 96 {'ISO': 96, 'MIX': 57, 'SEP': 84, 'MIX_MARK': 67, 'MIX_NOQ': 72, 'ISO_NOQ': 96}
+   ISO-MIX +40.6pp [+28.1, +53.1] p=0.0001
+   SEP-MIX +28.1pp [+17.7, +39.6] p=0.0002
+   MIX_MARK-MIX +10.4pp [+0.0, +20.8] p=0.0823
+   MIX_NOQ-MIX +15.6pp [+6.2, +25.0] p=0.0025
+   ISO-SEP +12.5pp [+6.2, +19.8] p=0.0012
+   ISO_NOQ-MIX_NOQ +25.0pp [+14.6, +36.5] p=0.0001
+
+== B GEMMA_27B OLD 48 {'ISO': 48, 'MIX': 29, 'SEP': 45, 'MIX_MARK': 36, 'MIX_NOQ': 39, 'ISO_NOQ': 48}
+
+== B GEMMA_27B NEW 48 {'ISO': 48, 'MIX': 28, 'SEP': 39, 'MIX_MARK': 31, 'MIX_NOQ': 33, 'ISO_NOQ': 48}
+
+== B MISTRAL_24B ALL 96 {'ISO': 96, 'MIX': 96, 'SEP': 96, 'MIX_MARK': 96, 'MIX_NOQ': 96, 'ISO_NOQ': 96}
+   ISO-MIX +0.0pp [+0.0, +0.0] p=1.0000
+   SEP-MIX +0.0pp [+0.0, +0.0] p=1.0000
+   MIX_MARK-MIX +0.0pp [+0.0, +0.0] p=1.0000
+   MIX_NOQ-MIX +0.0pp [+0.0, +0.0] p=1.0000
+   ISO-SEP +0.0pp [+0.0, +0.0] p=1.0000
+   ISO_NOQ-MIX_NOQ +0.0pp [+0.0, +0.0] p=1.0000
+
+== B MISTRAL_24B OLD 48 {'ISO': 48, 'MIX': 48, 'SEP': 48, 'MIX_MARK': 48, 'MIX_NOQ': 48, 'ISO_NOQ': 48}
+
+== B MISTRAL_24B NEW 48 {'ISO': 48, 'MIX': 48, 'SEP': 48, 'MIX_MARK': 48, 'MIX_NOQ': 48, 'ISO_NOQ': 48}

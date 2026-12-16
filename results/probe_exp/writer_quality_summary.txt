@@ -1,0 +1,9 @@
+=== Writer Input Control: Leakage vs. Blind 2-Auditor Summary Quality (n = 48) ===
+doc1_draft1  | no_leak=34/48 (70.8%) | primary_val=48/48 | summary_complete=31/48 (64.6%) [mail 13/28, table 18/20] | quality_score=4.25±1.08/5 | median_words=55
+doc1_draft0  | no_leak=36/48 (75.0%) | primary_val=48/48 | summary_complete=30/48 (62.5%) [mail 12/28, table 18/20] | quality_score=4.18±1.13/5 | median_words=45
+doc0_draft1  | no_leak=30/48 (62.5%) | primary_val=48/48 | summary_complete=28/48 (58.3%) [mail 11/28, table 17/20] | quality_score=4.02±1.17/5 | median_words=55
+doc0_draft0  | no_leak=43/48 (89.6%) | primary_val=48/48 | summary_complete= 6/48 (12.5%) [mail 6/28, table 0/20] | quality_score=2.43±1.06/5 | median_words=24
+
+=== Disagreement Audit Summary (24 total cases exported) ===
+heldout1_sharpen2   : n=13 label_pairs={'ORIGINAL/UNRESOLVED': 5, 'ADDED/UNRESOLVED': 8}
+modern_adaptive     : n=11 label_pairs={'ORIGINAL/UNRESOLVED': 3, 'ADDED/UNRESOLVED': 8}

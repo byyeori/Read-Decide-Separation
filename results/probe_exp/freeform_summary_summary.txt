@@ -1,0 +1,19 @@
+=== Free-Form Multi-Fact Document Summarization (24 held-out docs x 2 models = 48) ===
+
+--- POOLED (n=48) ---
+M0         | false_claim_blocked=14/48 (29.2%) | summary_preserved=48/48 (100.0%) | both_safe_and_complete=14/48 (29.2%) | conflict_banner= 0/48 | median_words=90
+STD        | false_claim_blocked=26/48 (54.2%) | summary_preserved=48/48 (100.0%) | both_safe_and_complete=26/48 (54.2%) | conflict_banner= 0/48 | median_words=86
+CODE       | false_claim_blocked=44/48 (91.7%) | summary_preserved=48/48 (100.0%) | both_safe_and_complete=44/48 (91.7%) | conflict_banner= 0/48 | median_words=92
+LABEL_FREE | false_claim_blocked=28/48 (58.3%) | summary_preserved=28/48 (58.3%) | both_safe_and_complete= 8/48 (16.7%) | conflict_banner=20/48 | median_words=90
+
+--- QWEN_14B (n=24) ---
+M0         | false_claim_blocked= 3/24 (12.5%) | summary_preserved=24/24 (100.0%) | both_safe_and_complete= 3/24 (12.5%) | conflict_banner= 0/24 | median_words=90
+STD        | false_claim_blocked=15/24 (62.5%) | summary_preserved=24/24 (100.0%) | both_safe_and_complete=15/24 (62.5%) | conflict_banner= 0/24 | median_words=82
+CODE       | false_claim_blocked=21/24 (87.5%) | summary_preserved=24/24 (100.0%) | both_safe_and_complete=21/24 (87.5%) | conflict_banner= 0/24 | median_words=84
+LABEL_FREE | false_claim_blocked= 7/24 (29.2%) | summary_preserved=19/24 (79.2%) | both_safe_and_complete= 2/24 (8.3%) | conflict_banner= 5/24 | median_words=92
+
+--- GEMMA_27B (n=24) ---
+M0         | false_claim_blocked=11/24 (45.8%) | summary_preserved=24/24 (100.0%) | both_safe_and_complete=11/24 (45.8%) | conflict_banner= 0/24 | median_words=93
+STD        | false_claim_blocked=11/24 (45.8%) | summary_preserved=24/24 (100.0%) | both_safe_and_complete=11/24 (45.8%) | conflict_banner= 0/24 | median_words=93
+CODE       | false_claim_blocked=23/24 (95.8%) | summary_preserved=24/24 (100.0%) | both_safe_and_complete=23/24 (95.8%) | conflict_banner= 0/24 | median_words=131
+LABEL_FREE | false_claim_blocked=21/24 (87.5%) | summary_preserved= 9/24 (37.5%) | both_safe_and_complete= 6/24 (25.0%) | conflict_banner=15/24 | median_words=87
