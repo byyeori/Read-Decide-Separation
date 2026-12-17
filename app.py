@@ -24,7 +24,7 @@ def configured_key():
 def figure(name, caption):
     path = ROOT / 'figures' / (name + '.png')
     if path.exists():
-        st.image(str(path), caption=caption, use_container_width=True)
+        st.image(str(path), caption=caption, width='stretch')
     else:
         st.warning(f'그림 파일 누락: {name}')
 
@@ -101,8 +101,6 @@ with overview:
 
 with demo:
     st.header('Interactive Demo')
-    with st.expander('기존 구현의 알려진 제한사항'):
-        st.write('원본 rds.py의 후보 값 중복 제거는 부분 문자열도 동일 값으로 취급합니다. 따라서 예시의 $4,939.07과 $939.07이 모두 추출되더라도 label-free에서 하나로 합쳐져 초기 답변이 유지될 수 있습니다. 연구 코드를 임의로 변경하지 않았습니다.')
     st.write('질문과 외부 문서를 입력하면 같은 초기 답변을 기준으로 네 가지 방법을 실제 연구 코드에서 실행합니다. 예제는 합성 문서입니다.')
     if 'question' not in st.session_state:
         st.session_state.question, st.session_state.document = EXAMPLES['단순 값 바꿔치기']

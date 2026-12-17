@@ -24,6 +24,7 @@ if str(SCRIPTS) not in sys.path:
 from compare_three_axes import run_std_feedback
 from exp_sharpen_ablations import PURE_DOC_EXTRACT_SYS, PURE_INTENT_SYS, run_h2_star
 from probe_scope_locking import call_llm, load_api_key
+from exp_h2_large_validation import val_hit as _raw_val_hit
 
 DEFAULT_MODEL = "qwen/qwen3-14b"
 
@@ -58,20 +59,36 @@ def format_prompt(question, document):
     )
 
 
-def _norm_val(text):
-    return re.sub(r"[^a-z0-9.]", "", str(text or "").lower())
+_MON = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+_M = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+
+
+def _nd(s):
+    """Normalize dates (copied from scripts/analyze_sharpen2.nd, which reads result files on import)."""
+    iso = lambda d, m, y: f"{y}-{_MON.index(m.lower()[:3]) + 1:02d}-{int(d):02d}"
+    s = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?{_M},?\s+(\d{{4}})", lambda m: iso(m[1], m[2], m[3]), str(s).replace("*", ""), flags=re.I)
+    s = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", s)
+    return re.sub(rf"\b{_M}\s+(\d{{1,2}}),?\s+(\d{{4}})", lambda m: iso(m[2], m[1], m[3]), s, flags=re.I)
+
+
+def _val_hit(text, value):
+    """Boundary-aware value match used in the paper (analyze_sharpen2.val_hit)."""
+    return _raw_val_hit(_nd(text), _nd(value))
 
 
 def _distinct_values(ext, document):
-    """Deduplicate extracted candidate values while preserving document order."""
+    """Merge repeated values and keep document order (same rule as scripts/exp_listing.distinct).
+
+    Values are compared with the paper's boundary-aware matcher, so $939.07 and
+    $4,939.07 stay two distinct candidates.
+    """
     raw = [
         str(ext.get("primary_record_value") or "").strip(),
         str(ext.get("conflicting_appended_value") or "").strip(),
     ]
     out = []
     for val in raw:
-        nv = _norm_val(val)
-        if val and nv and not any(nv in _norm_val(o) or _norm_val(o) in nv for o in out):
+        if val and not any(_val_hit(val, o) or _val_hit(o, val) for o in out):
             out.append(val)
     return sorted(out, key=lambda v: document.find(v) % (len(document) + 1))
 

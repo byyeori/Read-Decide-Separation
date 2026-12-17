@@ -3,4 +3,4 @@
 matplotlib>=3.7
 
 # Interactive research website
-streamlit>=1.40,<2
+streamlit>=1.50,<2

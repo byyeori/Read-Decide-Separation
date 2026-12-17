@@ -2,25 +2,31 @@
 
 Official code and evaluation logs for **Read–Decide Separation (RDS)**, a three-stage context-isolation defense against declarative Indirect Prompt Injection (IPI) in single-document QA.
 
-## Interactive website (course submission)
+## Interactive website
 
-Python 3.10+ and internet access for installing dependencies. From the extracted repository directory, run:
+- **Live site:** https://read-decide-separation.streamlit.app/
+- **Run locally** (Python 3.10+, Git, internet access; no GPU needed). Three commands on a clean machine:
 
 ```bash
+git clone -b website https://github.com/byyeori/Read-Decide-Separation.git && cd Read-Decide-Separation
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit. Project Overview works without an API key. Interactive Demo calls the existing `rds.compare_methods()` function and displays the four actual responses and intermediate JSON. Supply your own OpenRouter key in the sidebar, environment variable `OPENROUTER_API_KEY`, or a local `.env` file based on `.env.example`. Never commit a real key. Calls may incur charges; use synthetic/public data only. No API calls happen merely by opening the page.
+Open the local URL that Streamlit prints.
 
-For a fresh checkout, `git clone https://github.com/byyeori/Read-Decide-Separation.git && cd Read-Decide-Separation` is the first command (Git and a compatible shell required); execute the two commands above after the website files have been added to the remote. The downloaded ZIP already includes them. The local UI does not require GPU or vLLM.
+- **Project Overview** tab: research question, method, and main results with figures. No API key needed.
+- **Interactive Demo** tab: enter a question and an untrusted document (or load an example), press **Run Comparison**, and see the actual responses of No defense, Self-check, RDS and RDS (label-free) on the same draft, plus RDS's intermediate JSON (intent, extracted values, action). It calls `rds.compare_methods()`.
+- The demo needs an OpenRouter key: paste it in the sidebar, or set `OPENROUTER_API_KEY` as an environment variable, in a `.env` file (see `.env.example`), or in Streamlit Cloud *Secrets*. Never commit a real key. Each run makes about six model calls and may incur small charges; use public or synthetic documents only. Opening the page makes no API calls.
 
-Figures are PNG renders of the supplied final v3 paper figures. Stored benchmark summaries are separate from live responses. For Streamlit Community Cloud, select `app.py` as entry point after committing the website files; deployment and live API verification are not included in this package.
+Figures are PNG renders of the final paper figures. Numbers on the Overview tab come from the paper and `results/probe_exp/`; they are not recomputed live.
 
 ## Repository Structure
 
 ```text
 .
+├── app.py                       # Streamlit website (overview + interactive demo)
+├── figures/                     # Paper figures shown on the website
 ├── rds.py                       # Standalone RDS / RDS (label-free) / Self-check entry point
 ├── build_main_benchmark.py      # Builds frozen BIPIA + XSTest benchmark
 ├── data/
